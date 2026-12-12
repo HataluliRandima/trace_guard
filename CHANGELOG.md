@@ -3,6 +3,17 @@
 All notable changes. TraceGuard follows [Semantic Versioning](https://semver.org/).
 Before 1.0, minor versions may change the API; changes are listed here.
 
+## 0.1.1 (unreleased): documentation
+
+No code changes.
+
+* **Documented:** two constraints of the optional `exqlite` dependency
+  (README and `docs/compatibility.md`). Every exqlite release TraceGuard
+  accepts (`~> 0.42`) declares Elixir `~> 1.17`, so on Elixir 1.15 and 1.16
+  Mix prints a warning; TraceGuard's SQLite tests pass there. exqlite has
+  no precompiled NIFs for OTP 24 and 25, so it compiles from source and
+  needs a C compiler and `make`.
+
 ## 0.1.0 (2026-11-27): first Hex release
 
 The first version published on [Hex](https://hex.pm/packages/trace_guard).

@@ -11,7 +11,7 @@ order, with timings), the work it did in Tasks and GenServer calls you opted
 in, the exception, and what TraceGuard could *not* see. It never changes the
 response or swallows the exception.
 
-**Status: 0.1.0, an early release on [Hex](https://hex.pm/packages/trace_guard).**
+**Status: 0.1.1, an early release on [Hex](https://hex.pm/packages/trace_guard).**
 Before 1.0, APIs marked experimental (GenServer propagation and the storage
 adapters) can change in a minor version; every change is listed in the
 [changelog](CHANGELOG.md). There's no production use yet. Tested in CI on
@@ -54,6 +54,14 @@ mix deps.get
 experimental APIs. For the optional adapters, see [Storage](#retrieving-reports):
 SQLite needs `{:exqlite, "~> 0.42"}`; Ecto/PostgreSQL uses the `ecto_sql`
 and `postgrex` your application already has.
+
+Two things to know about `exqlite` (see
+[docs/compatibility.md](docs/compatibility.md#declared-requirements)):
+every release TraceGuard accepts declares Elixir `~> 1.17`, so on Elixir
+1.15 and 1.16 Mix prints a warning (TraceGuard's CI runs its SQLite tests on
+Elixir 1.15.8 with exqlite 0.42.0, and they pass). And exqlite publishes
+precompiled NIFs only for OTP 26 and later, so on OTP 24 and 25 it compiles
+from source, which needs a C compiler and `make`.
 
 ## Configure (three lines)
 

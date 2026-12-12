@@ -202,7 +202,7 @@ What the external run found and changed:
 | `telemetry` | `~> 1.0` | 1.0.0 | |
 | `jason` | `~> 1.4` | 1.4.5 | Every row resolved 1.4.5; 1.4.0–1.4.4 are untested. |
 | `phoenix` | `~> 1.7` (tests only) | 1.7.24 | TraceGuard has no runtime dependency on Phoenix; it relies on Phoenix's telemetry events and error rendering, verified on 1.7.24 and 1.8.15. |
-| `exqlite` | `~> 0.42`, **optional** | 0.42.0 | Only for `TraceGuard.Storage.SQLite`. The `~>` requirement allows later 0.x releases, which are untested. |
+| `exqlite` | `~> 0.42`, **optional** | 0.42.0 | Only for `TraceGuard.Storage.SQLite`. The `~>` requirement allows later 0.x releases, which are untested. Every exqlite release from 0.40 on (so every one TraceGuard accepts) declares Elixir `~> 1.17`: on Elixir 1.15 and 1.16 Mix warns, and the "minimum" row above (1.15.8, exqlite 0.42.0) passes. exqlite 0.42–0.44 publish precompiled NIFs only for NIF version 2.17 (OTP 26+); on OTP 24 and 25 exqlite compiles from source and needs a C compiler and `make`. |
 | `ecto_sql` | `~> 3.10`, **optional** | 3.10.2 | Only for `TraceGuard.Storage.Ecto` (3.10.2, 3.12.1 and 3.14.0 verified with PostgreSQL 16). TraceGuard also consumes Ecto SQL's `[..., :query]` telemetry events (verified with SQLite and PostgreSQL). |
 | `postgrex` | none (from your app) | 0.17.5 | Test-only dependency of TraceGuard; 0.17.5 and 0.22.4 verified. |
 
