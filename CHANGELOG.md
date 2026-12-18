@@ -3,7 +3,7 @@
 All notable changes. TraceGuard follows [Semantic Versioning](https://semver.org/).
 Before 1.0, minor versions may change the API; changes are listed here.
 
-## 0.1.1 (unreleased): documentation
+## 0.1.1 (2026-12-18): documentation
 
 No code changes.
 
